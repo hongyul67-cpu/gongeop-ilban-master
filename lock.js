@@ -25,6 +25,7 @@ window.GIMLock = (function () {
      기간이 있는 학생 코드는 공용 키에 넣지 않는다 — 다른 도구가 만료된 것을 물게 된다. */
   var LS_OWN = 'gim_pw_v1';
   var LS_SHARED = 'hong_pw_v1';
+  var LS_SEM = 'hong_sem_v1';   // 학기 교사 코드 — 도구 공용(학기 끝나면 저절로 안 맞음)
 
   var ck = null;           // 내용키 — 데이터와 도판을 모두 이걸로 푼다
   var imgCache = {};       // 이름 → blob URL (한 번 푼 도판은 다시 풀지 않는다)
@@ -115,10 +116,11 @@ window.GIMLock = (function () {
               localStorage.setItem(LS_OWN, pw);
               /* 만료되는 코드는 공용에 넣지 않는다 */
               if (!info.exp) localStorage.setItem(LS_SHARED, pw);
+              else if (info.role === 'teacher' && info.sem) localStorage.setItem(LS_SEM, pw);   // 학기 교사 코드는 따로 — 한 번 넣으면 그 학기 동안 모든 도구가 교사로
             } catch (e) {}
             /* 교사용으로 직접 열었을 때만 코드 화면을 띄운다.
                저장된 암호로 조용히 열릴 때(quiet)는 수업 중이므로 바로 들어간다. */
-            if (!quiet && info.role === 'teacher' && info.ms) showCodes();
+            if (!quiet && isT()) showCodes();
             else enter();
             return true;
           });
@@ -126,6 +128,7 @@ window.GIMLock = (function () {
       .catch(function (e) {
         ck = null; info = null;
         try { localStorage.removeItem(LS_OWN); } catch (e2) {}   // 공용 키는 건드리지 않는다
+        try { if (e && e.message === 'EXPIRED' && localStorage.getItem(LS_SEM) === pw) localStorage.removeItem(LS_SEM); } catch (e3) {}   // 끝난 학기 교사 코드는 어느 도구에서나 끝난 것
         if (!quiet) {
           var m = e && e.message;
           if (m === 'EXPIRED') say('사용 기간이 끝난 코드입니다 (' + e.when + '까지).<br>선생님께 이번 주 코드를 받으세요.', 'bad');
@@ -155,15 +158,22 @@ window.GIMLock = (function () {
      교실 화면에 띄울 때는 다음 주 코드가 보이지 않게 접어 둘 수 있다. */
   var WEEKS_SHOWN = 13;
 
-  function codeRows(ms, n) {
+  /* 교사 — 마스터 암호(시크릿 ms) 또는 학기 교사 코드(시크릿 대신 그 학기 학생 코드 표 codes) */
+  function isT() { return !!(info && info.role === 'teacher' && (info.ms || info.codes)); }
+  function codeAt(mon) {
+    if (info.ms) return weekCode(b64(info.ms), mon);
+    return Promise.resolve(info.codes[iso(mon)] || null);   // 학기 교사 코드 — 그 학기 주만
+  }
+  function semLine() { return info && info.sem ? info.sem + '학기 교사 코드로 열었어요 · 이 코드는 그 학기 동안만 통합니다.' : ''; }
+  function codeRows(n) {
     var thisMon = monday(new Date());
     var mons = [];
     for (var i = 0; i < n; i++) mons.push(addDays(thisMon, i * 7));
-    return Promise.all(mons.map(function (m) { return weekCode(ms, m); }))
+    return Promise.all(mons.map(function (m) { return codeAt(m); }))
       .then(function (cs) {
         return mons.map(function (m, i) {
           return { mon: m, end: addDays(m, 7), code: cs[i], now: i === 0 };
-        });
+        }).filter(function (r) { return r.code; });   // 학기 교사 코드는 표에 있는 주만
       });
   }
 
@@ -191,8 +201,8 @@ window.GIMLock = (function () {
   }
 
   function showCodes() {
-    var ms = b64(info.ms);
-    codeRows(ms, WEEKS_SHOWN).then(function (rows) {
+    codeRows(WEEKS_SHOWN).then(function (rows) {
+      if (!rows.length || !rows[0].now) return enter();
       var box = $('gimBox');
       box.innerHTML =
         '<div class="ico">🧑‍🏫</div>' +
@@ -203,7 +213,7 @@ window.GIMLock = (function () {
         '<div class="codewrap">' + tableHTML(rows, true) + '</div>' +
         '<button id="gimGo2">열기</button>' +
         '<div class="note">학생에게는 이 8자리 숫자만 알려 주세요.<br>' +
-        '교사용 암호를 알려 주면 기간 제한 없이 열립니다.</div>';
+        (info.sem ? semLine() : '교사용 암호를 알려 주면 기간 제한 없이 열립니다.') + '</div>';
       var folded = true;
       $('gimFold').onclick = function () {
         folded = !folded;
@@ -220,9 +230,9 @@ window.GIMLock = (function () {
 
   /* 잠금이 풀린 뒤에도 코드를 다시 꺼내 볼 수 있게 (배포용) */
   function panel() {
-    if (!info || info.role !== 'teacher' || !info.ms) return false;
-    var ms = b64(info.ms);
-    codeRows(ms, WEEKS_SHOWN).then(function (rows) {
+    if (!isT()) return false;
+    codeRows(WEEKS_SHOWN).then(function (rows) {
+      if (!rows.length || !rows[0].now) return;
       var ov = document.createElement('div');
       ov.id = 'gimPanel';
       ov.innerHTML = '<div id="gimBox">' +
@@ -232,7 +242,7 @@ window.GIMLock = (function () {
         '<div class="codewrap">' + tableHTML(rows, false) + '</div>' +
         '<button id="gimClose">닫기</button>' +
         '<div class="note">한 코드로 공업일반 · 허브 · 반도체 · NCS 가 모두 열립니다.<br>' +
-        '코드는 그 주 월요일부터 7일간만 통합니다.</div></div>';
+        '코드는 그 주 월요일부터 7일간만 통합니다.' + (info.sem ? '<br>' + semLine() : '') + '</div></div>';
       document.body.appendChild(ov);
       wireCopy(ov);
       var close = function () { ov.remove(); };
@@ -347,9 +357,7 @@ window.GIMLock = (function () {
        (수업 중에 매번 코드표가 뜨면 방해가 된다). */
     var tries = [];
     try {
-      var a = localStorage.getItem(LS_OWN), b = localStorage.getItem(LS_SHARED);
-      if (a) tries.push(a);
-      if (b && b !== a) tries.push(b);
+      [LS_OWN, LS_SHARED, LS_SEM].forEach(function (k) { var v = localStorage.getItem(k); if (v && tries.indexOf(v) < 0) tries.push(v); });
     } catch (e) {}
     (function next(i) {
       if (i >= tries.length) { $('gimPw').focus(); return; }
@@ -358,7 +366,7 @@ window.GIMLock = (function () {
   }
 
   function forget() {
-    try { localStorage.removeItem(LS_OWN); localStorage.removeItem(LS_SHARED); } catch (e) {}
+    try { localStorage.removeItem(LS_OWN); localStorage.removeItem(LS_SHARED); localStorage.removeItem(LS_SEM); } catch (e) {}
     location.reload();
   }
 
@@ -366,10 +374,11 @@ window.GIMLock = (function () {
   /* 이번 주 코드와 기간. 교사용으로 열었을 때만 값을 준다 —
      학생 코드로 들어온 사람에게 다음 주 코드까지 보여 주면 안 되기 때문이다. */
   function codes() {
-    if (!info || info.role !== 'teacher' || !info.ms) return Promise.resolve(null);
+    if (!isT()) return Promise.resolve(null);
     var mon = monday(new Date());
-    return weekCode(b64(info.ms), mon).then(function (c) {
-      return { code: pretty(c), raw: c, from: iso(mon), to: iso(addDays(mon, 7)) };
+    return codeAt(mon).then(function (c) {
+      if (!c) return null;
+      return { code: pretty(c), raw: c, from: iso(mon), to: iso(addDays(mon, 7)), sem: info.sem || '' };
     });
   }
 
