@@ -102,6 +102,7 @@ window.GIMLock = (function () {
             window.UNITS = o.UNITS;
             window.DRAWN_FIGS = o.DRAWN_FIGS;
             window.LESSON_UNITS = o.LESSON_UNITS;
+            window.SUNEUNG = o.SUNEUNG || [];   // 수능 직탐 3회(2023~2025) — 예전 묶음엔 없다
             /* 슬라이드 그림칸 표 — 예전 묶음은 FIGS 라는 이름으로 들어 있었다 */
             window.SLIDEFIGS = o.SLIDEFIGS || (o.FIGPICS ? {} : o.FIGS) || {};
             /* 새 그림(공용 links/fig.js 형식) — 빌드 때 SVG 로 구워 둔 것을 그림 모음으로 되돌린다 */

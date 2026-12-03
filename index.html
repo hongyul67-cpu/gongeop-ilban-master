@@ -240,6 +240,35 @@ details.more[open]>summary{border-bottom:1px dashed #33507f}
 .foot b{color:var(--tx2)}
 .tag{display:inline-block;font-size:11px;font-weight:900;color:var(--cy);background:#0a2733;border:1px solid #1c4b5c;border-radius:99px;padding:2px 9px;margin-right:5px}
 
+/* ── 수능 기출 (2023~2025 직탐 공업 일반) ── */
+.examcard.sn{background:linear-gradient(135deg,#102a3a,#13233f);border-color:#2a5a78}
+.examcard.sn:hover{border-color:var(--cy)}
+.snintro{background:#0a1730;border:1px solid var(--line2);border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.7;color:var(--tx2)}
+.snintro b{color:var(--tx)}
+.snmix{display:flex;align-items:center;gap:8px;margin:12px 2px 4px;font-size:13.5px;font-weight:800;color:var(--tx2);cursor:pointer}
+.snmix input{width:18px;height:18px;accent-color:var(--cy)}
+.snround{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin-top:11px}
+.snround .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.snround .h .t{font-size:16px;font-weight:900;flex:1}
+.snround .acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.snround .acts .act{min-width:96px}
+.act.exam{background:linear-gradient(135deg,#4338ca,#312e81);color:#fff}
+.sncard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px;margin-top:12px}
+.sncard .n{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:var(--cy);margin-bottom:7px}
+.sncard .qq{font-size:15px;font-weight:800;line-height:1.6;color:var(--tx)}
+.snset{font-size:13.5px;font-weight:800;color:var(--am);margin-bottom:6px}
+img.snfig{display:block;width:100%;max-width:640px;height:auto;margin:9px 0;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.snbox{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:9px 0;font-size:14px;line-height:1.65;color:var(--tx)}
+.snbox .bh{display:block;text-align:center;font-weight:900;color:var(--tx2);margin-bottom:3px}
+.snopt{font-size:14px;line-height:1.55;padding:6px 10px;border-radius:9px;margin-top:5px;background:#0a1730;border:1px solid var(--line2);color:var(--tx2)}
+.snopt.good{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.5);color:var(--tx)}
+.snopt.good b.k{color:var(--gr)}
+.snwhy{margin-top:9px;font-size:13.5px;line-height:1.7;color:var(--tx2);background:rgba(56,132,255,.08);border:1px solid rgba(56,132,255,.28);border-radius:9px;padding:9px 11px}
+.snwhy b{color:var(--tx)}
+.chip.y15{background:#33240c;border-color:#7a5c14;color:var(--am)}
+.snraw{margin:8px 0 2px;font-size:15px;font-weight:800;color:#24324a}
+.snraw b{font-size:22px;color:#2563eb}
+
 @media (max-width:480px){
   .hero h2{font-size:19px}
   .q-txt{font-size:16px}
@@ -287,6 +316,8 @@ details.more[open]>summary{border-bottom:1px dashed #33507f}
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/collector.js"
         data-tool="공업 일반"></script>
+<!-- 수능 기출 연습·실전 화면 — CBT 도구 11곳과 같은 공용 시험 화면 -->
+<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
 <script>
 /* ── 공업 일반 — 생기부 키워드 ──
    · 이 도구는 자체 RP·계급 화면을 이미 가지고 있어 공용 rank.js 는 붙이지 않는다.
@@ -332,7 +363,7 @@ details.more[open]>summary{border-bottom:1px dashed #33507f}
 </script>
 <!-- 공용 그림 도우미 — 새 그림(흰 종이 SVG)을 카드·슬라이드에 끼우고, 누르면 크게 -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
-<script src="lock.js?v=8f057fa5"></script>
+<script src="lock.js?v=29ace63c"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <script>
@@ -483,6 +514,12 @@ function renderHome(){
      '<div class="t">🧪 종합시험 (20문항)</div>'+
      '<div class="d">5개 단원 전체에서 20문항. 푸는 동안에는 정답·해설을 알려주지 않고, '+
      '끝나면 <b>오답노트</b>와 함께 채점해 줍니다.</div></button>';
+  // 수능 기출 — 2023~2025학년도 직업탐구 「공업 일반」 3회 (잠금 묶음에 들어 있을 때만)
+  if((window.SUNEUNG||[]).length)
+    h+='<button class="examcard sn" onclick="renderSuneung()" data-ch="sn-home">'+
+       '<div class="t">📝 수능 기출 (2023~2025 · '+snCount()+'문항)</div>'+
+       '<div class="d">대학수학능력시험 직업탐구 「공업 일반」 '+SUNEUNG.length+'회. '+
+       '<b>📖 풀이 보기</b>로 정답·해설을 먼저 읽고 → <b>✏️ 연습</b> → <b>🧪 실전 30분</b>.</div></button>';
 
   h+='<div class="units">';
   UNITS.forEach(function(u){
@@ -956,6 +993,147 @@ function mountSubmit(correct,total,pct,dur){
     btn.textContent='\uD83D\uDCE4 ['+(T.exam?'\uc885\ud569\uc2dc\ud5d8':(T.t.title||'\ud14c\uc2a4\ud2b8'))+'] \uacb0\uacfc \uc81c\ucd9c';
   }
 }
+
+/* ══════════════ 수능 기출 (2023~2025학년도 직업탐구 「공업 일반」) ══════════════
+   · 데이터 window.SUNEUNG 는 잠금 묶음(bundle.enc)에 들어 있다 — 평문 suneung.js 는 저장소 밖(.gitignore).
+     자료 그림은 img/sn*.png → enc/sn*.png.enc, <img class="snfig" data-enc> 자리만 두고 GIMLock.fill 이 풀어 넣는다.
+   · 순서(규약 6): 📖 풀이 보기(정답·해설 다 보임) → ✏️ 연습(고르면 바로 1회 채점) → 🧪 실전 30분(끝에 한 번 채점).
+     연습·실전 화면은 CBT 도구 11곳과 같은 공용 links/cbt-exam.js. 못 불러오면 풀이 보기로 대신 간다.
+   · 수능은 2015 개정 교육과정 범위 — 문항마다 2022 「공업 일반」 주제(unit)를 달았고, 맞는 주제가 없으면 '2015'.
+   · 기록: 회차별 실전 최고 원점수(50점 만점) gim_sn_best_v1. 랭크(RP)에는 더하지 않는다(주제 만점 계산이 바뀌지 않게).
+   · 해설에는 ①~⑤ 를 쓰지 않았다 — 보기를 섞어 내도 해설이 맞도록(ㄱ·ㄴ·ㄷ 과 내용으로만). */
+var LS_SN_BEST='gim_sn_best_v1', LS_SN_MIX='gim_sn_mix_v1';
+var SN_CIR=['①','②','③','④','⑤'];
+function snCount(){ var n=0; (window.SUNEUNG||[]).forEach(function(r){ n+=r.items.length; }); return n; }
+function snRound(key){ return (window.SUNEUNG||[]).filter(function(r){ return r.key===key; })[0]; }
+function snMixOn(){ try{ return localStorage.getItem(LS_SN_MIX)!=='0'; }catch(e){ return true; } }
+function snEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+/* 단원 이름표 — 'u3t2' → 'Ⅲ-2 생산과 품질 관리', '2015' → '2015 범위(참고)' */
+function snUnit(id){
+  var T=TOPICS[id]; if(!T) return {big:'2015 범위', small:'2015 범위(참고)', y15:true};
+  var k=T.u.topics.indexOf(T.t)+1;
+  return {big:T.u.no+' '+T.u.title, small:T.u.no+'-'+k+' '+T.t.title, y15:false};
+}
+/* 문제 HTML — 묶음 자료([19~20]) · 발문 · 자료 그림 · <보기> */
+function snQHTML(it){
+  var h='';
+  if(it.set) h+='<div class="snset">'+snEsc(it.set)+'</div>'+(it.setfig?'<img class="snfig" data-enc="'+it.setfig+'" alt="자료">':'');
+  h+='<div class="snq">'+snEsc(it.q)+(it.pt===3?' <b>[3점]</b>':'')+'</div>';
+  if(it.fig) h+='<img class="snfig" data-enc="'+it.fig+'" alt="자료">';
+  if(it.box) h+='<div class="snbox"><span class="bh">&lt;보 기&gt;</span>'+it.box.map(snEsc).join('<br>')+'</div>';
+  return h;
+}
+function renderSuneung(){
+  stack=[renderHome];
+  setCrumb("📝","수능 기출","대학수학능력시험 직업탐구 「공업 일반」 "+SUNEUNG.length+"회 · "+snCount()+"문항");
+  var best=load(LS_SN_BEST), n15=0;
+  SUNEUNG.forEach(function(r){ r.items.forEach(function(it){ if(it.unit==='2015') n15++; }); });
+  var h='<div class="snintro">수능 직업탐구 「공업 일반」 <b>'+SUNEUNG.map(function(r){return r.year;}).join(' · ')+'학년도</b> 문제지 그대로입니다(회차마다 20문항 · 50점 · 30분). '+
+        '처음이면 <b>📖 풀이 보기</b>로 정답과 해설을 먼저 읽고, <b>✏️ 연습</b>(고르면 바로 채점)으로 풀어 본 뒤 <b>🧪 실전</b>에 도전하세요.<br>'+
+        '수능은 <b>2015 개정</b> 교육과정 범위라 지금 교과서(2022 개정)에 없는 내용이 '+n15+'문항 있습니다 — 문항마다 '+
+        '<span class="chip">Ⅲ-2 생산과 품질 관리</span> 처럼 지금 교과서 단원을, 없으면 <span class="chip y15">2015 범위(참고)</span>를 달았어요.</div>';
+  h+='<label class="snmix"><input type="checkbox" id="snMix" data-ch="sn-mix"'+(snMixOn()?' checked':'')+'> 🔀 문제·보기 순서 섞기 '+
+     '<span style="font-weight:700;color:var(--tx3);font-size:12px">(끄면 문제지 번호 그대로 — 수업에서 「7번 보세요」 할 때)</span></label>';
+  SUNEUNG.forEach(function(r){
+    var b=best[r.key];
+    h+='<div class="snround" data-ch="row:'+r.key+'"><div class="h"><span class="t">📝 '+r.title+'</span>'+
+       (b!=null?'<span class="chip done">실전 최고 '+b+' / 50점</span>':'<span class="chip">실전 기록 없음</span>')+'</div>'+
+       '<div class="acts">'+
+       '<button class="act learn" data-ch="study:'+r.key+'" onclick="renderSnStudy(\''+r.key+'\')">📖 풀이 보기<small> 정답·해설</small></button>'+
+       '<button class="act test" data-ch="prac:'+r.key+'" onclick="snRun(\''+r.key+'\',true)">✏️ 연습<small> 바로 채점</small></button>'+
+       '<button class="act exam" data-ch="round:'+r.key+'" onclick="snRun(\''+r.key+'\',false)">🧪 실전<small> 30분</small></button>'+
+       '</div></div>';
+  });
+  h+='<div class="foot">문제지·정답의 저작권은 <b>한국교육과정평가원</b>에 있습니다. 수업용으로 잠금(학생 코드) 안에만 두었습니다. '+
+     '정답은 평가원 정답표와 하나씩 대조했고, 해설은 이 도구에서 새로 썼습니다.</div>';
+  document.getElementById("unit").innerHTML=h;
+  var mx=document.getElementById('snMix');
+  if(mx) mx.onchange=function(){ try{ localStorage.setItem(LS_SN_MIX, mx.checked?'1':'0'); }catch(e){} };
+  show("unit");
+}
+/* 📖 풀이 보기 — 정답과 해설을 모두 보여 주는 배우기 단계(문제지 번호 그대로) */
+function renderSnStudy(key){
+  var r=snRound(key);
+  stack=[renderHome, renderSuneung];
+  setCrumb("📖",r.title+" · 풀이 보기","정답·해설을 먼저 읽어요 — 다 읽었으면 맨 아래에서 연습");
+  var h='';
+  r.items.forEach(function(it){
+    var U=snUnit(it.unit);
+    h+='<div class="sncard" data-ch="sq:'+it.no+'"><div class="n">'+it.no+'번 · '+it.pt+'점 '+
+       '<span class="chip'+(U.y15?' y15':'')+'">'+U.small+'</span></div>'+
+       '<div class="qq">'+snQHTML(it)+'</div>';
+    it.o.forEach(function(o,i){
+      h+='<div class="snopt'+(i===it.a?' good':'')+'"><b class="k">'+SN_CIR[i]+'</b> '+snEsc(o)+(i===it.a?' <b style="color:var(--gr)">← 정답</b>':'')+'</div>';
+    });
+    h+='<div class="snwhy">💡 '+it.e+'</div></div>';
+  });
+  h+='<div class="rbtns"><button class="home" data-ch="study-prac" onclick="snRun(\''+key+'\',true)">✏️ 이 회차 연습하기</button>'+
+     '<button class="retry" onclick="renderSuneung()">← 뒤로</button></div>';
+  var el=document.getElementById("unit");
+  el.innerHTML=h;
+  try{ GIMLock.fill(el); }catch(e){}
+  show("unit");
+}
+function snShuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+/* ✏️ 연습 / 🧪 실전 — 공용 시험 화면(links/cbt-exam.js) */
+function snRun(key, practice){
+  var r=snRound(key);
+  if(!window.CBTExam){ alert('시험 화면을 불러오지 못했습니다(인터넷 연결 확인). 풀이 보기로 갑니다.'); renderSnStudy(key); return; }
+  var mix=snMixOn();
+  var list=(mix?snShuffle(r.items):r.items.slice()).map(function(it){
+    var ord=mix?snShuffle(it.o.map(function(_,i){return i;})):it.o.map(function(_,i){return i;});
+    return {src:it, ord:ord};
+  });
+  var items=list.map(function(x,i){
+    var it=x.src, U=snUnit(it.unit);
+    return { q:snQHTML(it), o:x.ord.map(function(k){ return snEsc(it.o[k]); }), a:x.ord.indexOf(it.a),
+             e:it.e+'<div style="margin-top:6px;font-size:.9em;color:#5a6878">문제지 '+it.no+'번 · '+it.pt+'점 · '+U.small+'</div>',
+             subject:U.big, no:i+1 };
+  });
+  var subjects=[]; UNITS.forEach(function(u){ subjects.push(u.no+' '+u.title); }); subjects.push('2015 범위');
+  var mode='공업 일반 — 수능 '+r.year+' '+(practice?'연습':'실전');
+  CBTExam.start({
+    tool:'공업 일반 · 수능 기출', title:r.title+(practice?' · 연습':' · 실전')+(mix?' · 섞어서':''),
+    items:items, practice:!!practice, minutes:practice?0:30, pass:false, subjects:subjects,
+    paint:function(node){ try{ GIMLock.fill(node); }catch(e){} },
+    css:'.snset{font-weight:800;color:#8a5a00;margin-bottom:6px}'+
+        '.cx-root img.snfig{display:block;width:100%;max-width:640px;height:auto;margin:8px 0;border:1px solid #d9dee6;border-radius:6px;background:#fff}'+
+        '.snbox{border:1px solid #9aa6b5;border-radius:6px;padding:7px 10px;margin:8px 0;line-height:1.65}'+
+        '.snbox .bh{display:block;text-align:center;font-weight:800;color:#5a6878}'+
+        '.cx-root #rcSn{background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:800;cursor:pointer}',
+    retryText:'같은 회차 다시',
+    onRetry:function(){ snRun(key, practice); },
+    onExit:function(){ renderSuneung(); },
+    onFinish:function(res){
+      var raw=0, wrong=[];
+      list.forEach(function(x,i){
+        var it=x.src, pick=res.answers[i];
+        if(pick===items[i].a) raw+=it.pt;
+        else wrong.push(it.no+'번 '+(pick==null?'(무응답)':shortTxt(it.o[x.ord[pick]],14))+'→'+shortTxt(it.o[it.a],14));
+      });
+      if(!practice){ var b=load(LS_SN_BEST); if(b[key]==null || raw>b[key]){ b[key]=raw; save(LS_SN_BEST,b); } }
+      return {
+        html:'<div class="snraw">수능 원점수 <b>'+raw+'</b> / 50점 <span style="font-size:13px;color:#5a6878">(2점·3점 배점 그대로)</span></div>'+
+             '<div style="color:#5a6878;font-size:13.5px">'+(practice?'연습 결과입니다. ':'실전 최고 점수는 회차 목록에 남아요. ')+
+             '틀린 문항은 아래 해설과 📖 풀이 보기에서 다시 읽어 보세요.</div><div class="snRc" style="margin-top:10px"></div>',
+        after:function(el){
+          var anchor=el.querySelector('.snRc');
+          if(!anchor || !window.ResultCollector || !ResultCollector.attach) return;
+          var payload={ mode:mode, score:res.score, correct:res.correct, total:res.total, wrong:wrong, durationSec:res.sec,
+            tier:(function(){ try{ return tierOf(totalRP()).n; }catch(e){ return undefined; } })(),
+            labels:{score:"점수(100)", correct:"맞은개수", total:"총문항", rate:"정답률(%)", wrong:"틀린 문제"} };
+          var btn=ResultCollector.attach(anchor, function(){ return payload; }, {
+            id:'rcSn', className:'submit', mode:mode, extra:['수능 '+r.year+' 공업 일반 '+(practice?'연습':'실전')+' 원점수 '+raw+'/50'] });
+          if(btn){ btn.style.width='100%'; btn.textContent='📤 [수능 '+r.year+' '+(practice?'연습':'실전')+'] 결과 제출'; }
+        }
+      };
+    }
+  });
+}
+/* 결과 화면(공용 cbt-exam.js)의 「이번 주 학생 코드」 — 교사로 열었을 때만 8자리, 아니면 null */
+window.__weekCodeNow=function(){
+  try{ return GIMLock.codes().then(function(c){ return c ? c.raw : null; }); }catch(e){ return Promise.resolve(null); }
+};
 
 /* 시작 */
 /* 잠금이 풀린 뒤에야 데이터가 들어온다. 그때 앱을 시작한다. */
