@@ -327,6 +327,15 @@ img.snfig{display:block;width:100%;max-width:640px;height:auto;margin:9px 0;bord
 .figstack img.bookfig{max-width:100%;max-height:38vh;object-fit:contain;background:#fff;border-radius:12px;display:block}
 .figstack img.bookfig:not(:only-child){max-height:24vh}
 #bp .bp-fig .figstack{width:100%}
+/* 빈칸 정답이 그림 글자에 그대로 있는 장(70장 — 12-09 검수)은 그 장의 빈칸을 다 열 때까지 그림을 흐리게 가린다.
+   buildDeck 이 그런 장의 그림만 .gi-vw 로 싼다. 빈칸(.bp-bl)이 하나라도 닫혀 있으면 흐림 — 열리는 대로 CSS 가 알아서 걷는다.
+   크게 보기 창(#bp-zin)도 같은 규칙. */
+.gi-vw{position:relative}
+.gi-veil{transition:filter .35s,opacity .35s}
+span.gi-veil{display:inline-block}
+#bp-in:has(.bp-bl:not(.on)) .gi-veil,#bp-zin:has(.bp-bl:not(.on)) .gi-veil{filter:blur(9px) grayscale(.3);opacity:.75}
+.gi-vw::after{content:"🔒 빈칸을 다 열면 그림이 보여요";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:12px;padding:.35em .9em;font-size:clamp(12px,1.1vw,20px);font-weight:700;white-space:nowrap;pointer-events:none;display:none}
+#bp-in:has(.bp-bl:not(.on)) .gi-vw::after,#bp-zin:has(.bp-bl:not(.on)) .gi-vw::after{display:block}
 </style>
 </div>
 
@@ -381,7 +390,7 @@ img.snfig{display:block;width:100%;max-width:640px;height:auto;margin:9px 0;bord
 </script>
 <!-- 공용 그림 도우미 — 새 그림(흰 종이 SVG)을 카드·슬라이드에 끼우고, 누르면 크게 -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
-<script src="lock.js?v=c751ad54"></script>
+<script src="lock.js?v=8b59e07d"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <script>
@@ -1184,6 +1193,22 @@ function noteHTML(nt){
     ? '<ul style="margin:0;padding-left:20px">'+nt.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
     : nt;
 }
+/* 그림·캡션 글자에 빈칸 정답이 보이면 그것을 빈칸을 다 열 때까지 흐리게 가린다(CSS 쪽 설명 참고).
+   정답·그림 글자 모두 띄어쓰기·기호를 빼고 견준다. 교과서 도판(<img>)은 글자를 못 읽으니 대상이 아니다.
+   12-09 검수: 그림 70장 · 캡션 23장(예: 114장 「배양기 → 성장기 → 성숙기 → 완성기」). */
+function giLeak(txt, pts){
+  var norm=function(x){ return String(x).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/[\s·,()\[\]~\-–—→\/:.]+/g,''); };
+  var T=norm(txt), re=/\{\{([^}]+)\}\}/g, m, all=(pts||[]).join(' ');
+  while((m=re.exec(all))){ var A=norm(m[1]); if(A && T.indexOf(A)>=0) return true; }
+  return false;
+}
+function giVeil(svg, pts){
+  if(!svg || svg.indexOf('<svg')<0 || !giLeak(svg, pts)) return svg;
+  return '<div class="gi-vw"><div class="gi-veil">'+svg+'</div></div>';
+}
+function giCap(cap, pts){
+  return (cap && giLeak(cap, pts)) ? '<span class="gi-veil">'+cap+'</span>' : cap;
+}
 function buildDeck(){
   var ALL=[], MENU=[], FG=window.SLIDEFIGS||{};
   (window.LESSON_UNITS||[]).forEach(function(u){
@@ -1195,7 +1220,7 @@ function buildDeck(){
         return {
           u:'단원 '+u.no+' · '+L.no+'차시 '+L.title,
           /* 새 그림의 캡션은 빈칸 정답을 그대로 말해 버리므로 슬라이드에서는 쓰지 않는다 */
-          t:s.t, svg:pic||figHTML(s,FG), cap:pic?'':s.cap, pts:s.pts, ask:s.ask,
+          t:s.t, svg:giVeil(pic||figHTML(s,FG), s.pts), cap:giCap(pic?'':s.cap, s.pts), pts:s.pts, ask:s.ask,
           anse:noteHTML(s.note)
         };
       });
