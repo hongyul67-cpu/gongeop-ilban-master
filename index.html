@@ -488,13 +488,13 @@ function rankCardHTML(){
   var h='<div class="rank">'+
     '<span class="emb">'+tierBadge(t,68)+'</span>'+
     '<span class="m">'+
-      '<span class="tn" style="color:'+t.c+'">'+t.n+'</span>'+
+      '<span class="tn" style="color:color-mix(in srgb,'+t.c+' 55%,#1c2430)">'+t.n+'</span>'+
       '<span class="rp"><b>'+p+'</b> RP · 주제 '+solved+' / '+ALL_TOPICS.length+' 도전</span>';
   if(nx){
     var span=nx.min-t.min, got=p-t.min;
     var w=Math.max(2,Math.min(100,Math.round(got/span*100)));
     h+='<span class="nx"><span class="nxbar"><i style="width:'+w+'%;background:linear-gradient(90deg,'+t.c+','+nx.c+')"></i></span>'+
-       '<span class="nxtx">다음 <b style="color:'+nx.c+'">'+nx.n+'</b> 까지 <b>'+(nx.min-p)+' RP</b></span></span>';
+       '<span class="nxtx">다음 <b style="color:color-mix(in srgb,'+nx.c+' 55%,#1c2430)">'+nx.n+'</b> 까지 <b>'+(nx.min-p)+' RP</b></span></span>';
   } else {
     h+='<span class="maxed">👑 최고 티어 달성! 전 주제를 지배했습니다</span>';
   }
