@@ -336,6 +336,10 @@ span.gi-veil{display:inline-block}
 #bp-in:has(.bp-bl:not(.on)) .gi-veil,#bp-zin:has(.bp-bl:not(.on)) .gi-veil{filter:blur(9px) grayscale(.3);opacity:.75}
 .gi-vw::after{content:"🔒 빈칸을 다 열면 그림이 보여요";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:12px;padding:.35em .9em;font-size:clamp(12px,1.1vw,20px);font-weight:700;white-space:nowrap;pointer-events:none;display:none}
 #bp-in:has(.bp-bl:not(.on)) .gi-vw::after,#bp-zin:has(.bp-bl:not(.on)) .gi-vw::after{display:block}
+/* 발문·해설 글이 빈칸 답을 말하면 그것도 빈칸을 다 열 때까지 흐림(12-09, 재료기호·전자회로와 같은 틀) */
+.gi-qlock{display:none;font-size:.78em;font-weight:700;background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:10px;padding:.05em .6em;margin-right:.45em;vertical-align:middle}
+#bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
+.ps-root .gi-qlock{display:none!important}
 </style>
 </div>
 
@@ -390,7 +394,7 @@ span.gi-veil{display:inline-block}
 </script>
 <!-- 공용 그림 도우미 — 새 그림(흰 종이 SVG)을 카드·슬라이드에 끼우고, 누르면 크게 -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
-<script src="lock.js?v=8b59e07d"></script>
+<script src="lock.js?v=7787a3fd"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <script>
@@ -1209,6 +1213,10 @@ function giVeil(svg, pts){
 function giCap(cap, pts){
   return (cap && giLeak(cap, pts)) ? '<span class="gi-veil">'+cap+'</span>' : cap;
 }
+/* 발문·해설 글에 그 장 빈칸 답이 있으면 빈칸을 다 열 때까지 흐림 + 🔒 안내(12-09) */
+function giText(txt, pts, what){
+  return (txt && giLeak(txt, pts)) ? '<span class="gi-qlock">🔒 빈칸을 다 열면 '+what+'이 보여요</span><span class="gi-veil">'+txt+'</span>' : txt;
+}
 function buildDeck(){
   var ALL=[], MENU=[], FG=window.SLIDEFIGS||{};
   (window.LESSON_UNITS||[]).forEach(function(u){
@@ -1220,8 +1228,8 @@ function buildDeck(){
         return {
           u:'단원 '+u.no+' · '+L.no+'차시 '+L.title,
           /* 새 그림의 캡션은 빈칸 정답을 그대로 말해 버리므로 슬라이드에서는 쓰지 않는다 */
-          t:s.t, svg:giVeil(pic||figHTML(s,FG), s.pts), cap:giCap(pic?'':s.cap, s.pts), pts:s.pts, ask:s.ask,
-          anse:noteHTML(s.note)
+          t:s.t, svg:giVeil(pic||figHTML(s,FG), s.pts), cap:giCap(pic?'':s.cap, s.pts), pts:s.pts, ask:giText(s.ask, s.pts, '발문'),
+          anse:giText(noteHTML(s.note), s.pts, '해설')
         };
       });
       deck.forEach(function(x){ ALL.push(x); });
