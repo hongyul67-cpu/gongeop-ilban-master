@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>표준화·자동화·융복합 기술 비교하기 · 공업 일반</title>
+<style>
+:root{color-scheme:light;--ink:#203b3c;--accent:#14655f;--line:#b7cccc;--tint:#edf6f3;--warn:#b5541c}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7f6;font:1rem/1.65 "Malgun Gothic",system-ui,sans-serif}
+main{max-width:57rem;margin:auto;padding:1.25rem}header,section{margin:0 0 1.25rem;padding:clamp(1.1rem,3vw,2rem);background:white;border:1px solid var(--line);border-radius:.8rem}
+h1,h2,h3,p{margin:0 0 .6rem}h1{font-size:clamp(1.55rem,4vw,2.4rem)}h2{font-size:1.35rem}h3{font-size:1.15rem}
+.course{color:var(--accent);font-weight:bold}a{color:#075d68;text-underline-offset:.17em}nav,.controls,.identity,.choices{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+nav a,button{font:inherit;font-weight:bold;border:1px solid var(--accent);border-radius:.4rem;padding:.42rem .85rem;background:white;color:var(--accent);cursor:pointer}
+button.primary,button[aria-pressed=true]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}
+.slide{padding:1.1rem;background:var(--tint);margin:.7rem 0;border-left:4px solid var(--accent)}.slide p{max-width:46em}.prompt{font-weight:bold}
+[hidden]{display:none!important}ol,ul{margin:.4rem 0 .85rem;padding-left:1.45rem}li+li{margin-top:.2rem}
+small.week{display:block;color:var(--accent);font-weight:bold}.note{font-size:.92em;color:#4b6162}
+svg.fig{display:block;width:100%;height:auto;background:white;border:1px solid #d3e2e0;margin:.5rem 0}.s{font:12px "Malgun Gothic",system-ui,sans-serif;fill:#203b3c}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white;font-size:.93em}th,td{border:1px solid #a9c0bf;padding:.3rem .5rem;text-align:left;vertical-align:top}thead th{background:#dcebe8}
+.out{min-height:3.2em;padding:.5rem .7rem;background:white;border:1px dashed var(--accent);border-radius:.3rem}
+.who li{display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:baseline}.who b{color:var(--warn)}
+.paper{border:1px solid var(--line);padding:1rem;margin:.7rem 0}.paper h3{margin-top:.7rem}.line{border-bottom:1px solid #829696;min-height:1.65rem}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem .7rem;margin:.6rem 0}dt{font-weight:bold}dd{margin:0}
+.identity label{flex:1 1 6rem;min-width:0}label{font-weight:bold;display:block;margin:.55rem 0}
+input,textarea{display:block;font:inherit;color:inherit;width:100%;margin:.15rem 0 .45rem;padding:.5rem;border:1px solid #869e9c;border-radius:.3rem;background:white}textarea{min-height:4.5rem;resize:vertical}
+:focus-visible{outline:3px solid #d57715;outline-offset:3px}@page{size:A4 portrait;margin:12mm}
+@media print{body,main,#worksheet,.paper{padding:0;margin:0;border:0;border-radius:0;background:white;color:black}main>header,main>section:not(#worksheet),#worksheet>.screen{display:none!important}
+#worksheet{font-size:9.6pt;line-height:1.38}#worksheet h2{font-size:15pt;margin-bottom:1.5mm}#worksheet h3{font-size:10.5pt;margin:2.6mm 0 .6mm}#worksheet p{margin:0 0 .6mm}dl{gap:.6mm 2.5mm;margin:1mm 0}.line{height:8.3mm;min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="course">공업 일반 · 5~8차시 · 학기 편성 4~7주</p><h1>표준화·자동화·융복합 기술 비교하기</h1>
+<p>같은 기준을 쓰면 무엇이 줄어드는지, 센서가 맡은 뒤에도 사람이 판단할 일은 무엇인지, 측정값이 기록을 거쳐 결정이 되기까지를 따라가 봅시다. 마지막에는 공장의 문제 하나에 맞는 기술을 골라 바뀌는 작업을 구체적으로 적습니다.</p>
+<nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+
+<section id="slides" aria-labelledby="slidesTitle"><h2 id="slidesTitle">설명 슬라이드</h2>
+<p class="note">예시는 책상 조립 공장입니다. 학습지에서는 롤러 받침대 공장의 기록을 직접 분석합니다. 개념은 「공업 일반」 Ⅱ단원(공업 기술의 표준화 · 자동화와 로봇 · 공업의 융복합 기술)을 따릅니다.</p>
+
+<article class="slide"><small class="week">4주 · 표준화</small><h3>같은 기준을 쓰면 줄어드는 확인 작업</h3>
+<p><b>표준화</b>는 제품과 부품의 치수·성능·재질·시험 방법을 통일하고 단순하게 해서 모두 같은 기준을 따르게 하는 활동입니다. 복잡함이 줄어드는 것을 <b>단순화의 원리</b>, 어디서 산 부품이든 맞는 것을 <b>호환성</b>이라고 합니다.</p>
+<p>책상 다리를 상판에 고정하는 볼트를 공급처 세 곳에서 받습니다. 단추를 눌러 전후를 비교하세요.</p>
+<div class="choices" role="group" aria-label="표준화 전후"><button type="button" data-std="before" aria-pressed="true">표준화 전</button><button type="button" data-std="after" aria-pressed="false">표준화 후</button></div>
+<svg class="fig" id="stdSvg" viewBox="0 0 360 120" role="img" aria-label="볼트 상자와 렌치"></svg>
+<div class="out" id="stdOut" aria-live="polite"></div>
+<p class="prompt">볼트를 한 가지로 정한 뒤에도 남는 확인 작업은 무엇일까요?</p></article>
+
+<article class="slide" hidden><small class="week">5주 · 자동화</small><h3>센서가 돕는 분류 — 감지, 비교 및 판단, 작동</h3>
+<p><b>자동화</b>는 사람이 하던 작업을 기계가 대신해 사람의 개입 없이 공정이 진행되게 하는 기술입니다. 센서로 상황을 감지해 스스로 반응하는 <b>피드백 제어</b>는 <b>감지 → 비교 및 판단 → 작동</b>으로 움직입니다.</p>
+<p>상판 길이 기준은 1200 ± 1 mm입니다. 단계를 눌러 어느 장치가 무엇을 하는지 보세요.</p>
+<div class="choices" role="group" aria-label="자동 분류 단계"><button type="button" data-step="sense" aria-pressed="true">감지</button><button type="button" data-step="judge" aria-pressed="false">비교 및 판단</button><button type="button" data-step="act" aria-pressed="false">작동</button></div>
+<svg class="fig" id="autoSvg" viewBox="0 0 360 150" role="img" aria-label="컨베이어 위 상판과 센서, 제어기, 실린더"></svg>
+<div class="out" id="autoOut" aria-live="polite"></div>
+<p class="note">정해진 시간마다 실린더를 미는 것처럼 결과와 관계없이 순서대로 움직이는 방식은 <b>오픈 루프 제어</b>입니다.</p>
+<p class="prompt">사람이 줄자로 재던 때와 비교하면 몇 개를 검사할 수 있게 될까요?</p></article>
+
+<article class="slide" hidden><small class="week">5주 · 자동화 뒤의 사람</small><h3>센서가 맡은 뒤에도 사람이 판단할 때</h3>
+<p>센서와 제어기는 <b>정해 준 기준</b>으로만 비교합니다. 기준을 새로 정하거나, 기준이 맞는지 의심되거나, 결과를 보고 공정을 멈출지 정하는 일은 사람이 맡습니다. 상황마다 단추를 눌러 누가 처리하는지 확인하세요.</p>
+<ul class="who">
+<li><span>① 1200.4 mm 상판이 지나감</span><button type="button" data-who="센서와 제어기 — 기준 안이라 양품 레일로 보낸다.">누가?</button><b aria-live="polite"></b></li>
+<li><span>② 처음 만드는 1400 mm 상판이 들어옴</span><button type="button" data-who="사람 — 새 기준값(1400 ± 1)을 정해 제어기에 등록한다.">누가?</button><b aria-live="polite"></b></li>
+<li><span>③ 불량 판정이 연달아 다섯 번 나옴</span><button type="button" data-who="사람 — 절단기 이상인지 센서 이상인지 원인을 찾고 라인을 멈출지 정한다.">누가?</button><b aria-live="polite"></b></li>
+<li><span>④ 센서 창에 톱밥이 묻어 양품도 불량으로 나옴</span><button type="button" data-who="사람 — 판정이 이상하다는 것을 알아채고 센서를 닦은 뒤 기준 시편으로 다시 확인한다.">누가?</button><b aria-live="polite"></b></li>
+</ul>
+<p class="prompt">③에서 센서가 불량을 다섯 번 걸러 냈다면 공정의 문제는 해결된 것일까요?</p></article>
+
+<article class="slide" hidden><small class="week">6주 · 융복합</small><h3>센서값이 기록을 거쳐 결정으로</h3>
+<p><b>융복합 기술</b>은 서로 다른 기술을 합쳐 새로운 가치를 만드는 것입니다. 검사 장치(기존 공업 기술)에 사물 인터넷(IoT)과 통합 생산 관리 시스템(MES) 같은 정보 기술(IT)을 합치는 것은 <b>신기술과 기존 산업 기술의 융합</b>이고, 공장을 더 잘 돌리려는 <b>산업 고도화형</b> 활용입니다. 상자를 눌러 무엇이 넘어가는지 보세요.</p>
+<svg class="fig" id="flowSvg" viewBox="0 0 360 150" role="img" aria-label="측정 장치에서 사람의 결정까지 흐름도"></svg>
+<div class="out" id="flowOut" aria-live="polite">상자를 누르면 그 단계에서 오가는 것이 여기에 나옵니다.</div>
+<p class="prompt">이 흐름에서 화살표 하나가 끊기면(예: 네트워크 고장) 어느 단계의 일이 다시 사람 손으로 돌아갈까요?</p></article>
+
+<article class="slide" hidden><small class="week">6주 · 기록의 속도</small><h3>같은 측정값, 다른 결정 시각</h3>
+<p>상판 길이의 시간별 평균입니다. 기준은 1200 ± 1 mm이고, 반장은 평균이 1200.7 mm를 넘으면 절단 날을 점검하기로 정했습니다. 기록 방식을 바꿔 보세요.</p>
+<div class="choices" role="group" aria-label="기록 방식"><button type="button" data-rec="paper" aria-pressed="true">종이 점검표</button><button type="button" data-rec="live" aria-pressed="false">실시간 기록</button></div>
+<svg class="fig" id="trendSvg" viewBox="0 0 360 160" role="img" aria-label="시간별 상판 길이 평균 그래프"></svg>
+<div class="out" id="trendOut" aria-live="polite"></div>
+<p class="prompt">두 방식에서 절단 날을 점검하기까지 만들어진 상판 수는 얼마나 차이 날까요?</p></article>
+
+<article class="slide" hidden><small class="week">7주 · 개선 후보 비교</small><h3>문제 하나에 맞는 기술 고르기</h3>
+<p>책상 공장의 문제는 「길이가 어긋난 상판이 고객에게 간다」입니다. 세 후보가 바꾸는 작업을 비교하세요.</p>
+<div class="scroll"><table><thead><tr><th>후보</th><th>바뀌는 작업</th><th>맞는 원인</th></tr></thead><tbody>
+<tr><th>표준화</th><td>작업자마다 다르던 측정 방법을 하나의 <b>방법 표준</b>(같은 게이지, 같은 위치 두 곳)으로 정함</td><td>재는 사람마다 값이 다름</td></tr>
+<tr><th>자동화</th><td>표본 몇 개만 재던 검사를 센서가 전수 검사하고 실린더가 불량을 걸러 냄</td><td>검사하지 않은 상판에서 불량이 나감</td></tr>
+<tr><th>융복합</th><td>측정값이 MES에 바로 쌓여 추세 경고가 뜨고, 반장이 그 시각에 점검을 결정함</td><td>불량이 생기기 시작한 것을 늦게 앎</td></tr>
+</tbody></table></div>
+<p>공장 개선 사례 분석에는 ① 고른 문제의 원인, ② 고른 기술과 근거, ③ <b>누가 · 무엇을 · 얼마나</b> 하던 작업이 어떻게 바뀌는지 전후로, ④ 그래도 사람이 맡을 일을 적습니다.</p>
+<p class="prompt">원인이 「재는 사람마다 값이 다름」인데 센서를 들이면 어떤 점이 아쉬울까요?</p></article>
+<div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
+
+<section id="worksheet" aria-labelledby="worksheetTitle"><h2 id="worksheetTitle">공업 일반 5~8차시 학습지 · 롤러 받침대 공장 개선</h2>
+<div class="paper"><p>반 __________　번호 ______　이름 ______________</p>
+<p>컨베이어 롤러 받침대를 하루 400개 조립·출하하는 공장(작업자 3명)의 한 주 기록입니다. 받침대에는 볼트 구멍 두 개가 있고, 구멍 간격 기준은 80 ± 0.2 mm입니다.</p>
+<dl><dt>가 · 볼트</dt><dd>체결 볼트를 공급처 두 곳에서 받는데 미터 보통 나사 M8과 인치계 5/16 나사가 한 상자에 섞여 온다. 작업자가 볼트마다 나사 게이지로 확인하고 맞는 소켓으로 바꿔 끼운다(하루 약 40분). 잘못 끼워 나사산이 상한 받침대가 주 6개.</dd>
+<dt>나 · 검사</dt><dd>구멍 간격을 작업자가 버니어 캘리퍼스로 재고 손으로 양품·불량 상자에 나눈다. 시간이 모자라 하루 400개 중 20개만 잰다. 이번 주 고객 반품 3건이 모두 재지 않은 받침대였다.</dd>
+<dt>다 · 기록</dt><dd>잰 값은 종이 점검표에 적고 다음 날 아침 반장이 컴퓨터에 옮긴다. 화요일 오후부터 구멍 간격이 조금씩 커졌는데 수요일 아침에야 알아 120개를 재작업했다.</dd>
+<dt>라 · 포장</dt><dd>상자 라벨의 수량을 손으로 써서, 이번 주 수량이 틀린 라벨이 2장 나왔다.</dd></dl>
+<h3>① 표준화 전후 비교표 (4주)</h3><p>가 기록에서 같은 기준을 쓰면 줄어드는 확인 작업과 그래도 남는 작업을 적으세요.</p><div class="line"></div><div class="line"></div>
+<h3>② 분류 공정 업무표 (5주)</h3><p>나 기록의 검사를 센서가 맡으면 감지·비교 및 판단·작동은 각각 무엇인가요? 자동화 뒤에도 사람이 판단할 때 하나를 적으세요.</p><div class="line"></div><div class="line"></div>
+<h3>③ 융복합 공정 흐름도 (6주)</h3><p>다 기록의 측정값이 기록과 결정으로 이어지는 흐름을 그리고, 언제 무엇을 결정할 수 있었는지 적으세요.</p><div class="line"></div><div class="line"></div>
+<h3>④ 개선 후보 비교 (7주)</h3><p>가~라 중 문제 하나를 고르고 표준화·자동화·융복합 가운데 맞는 안과 그 근거를 적으세요.</p><div class="line"></div><div class="line"></div>
+<h3>⑤ 공장 개선 사례 분석</h3><p>고른 안이 바꾸는 작업을 누가·무엇을·얼마나로 전후 비교하고, 그래도 사람이 맡을 일을 적으세요.</p><div class="line"></div><div class="line"></div>
+</div><button type="button" class="screen" id="print">빈 학습지 A4 인쇄</button></section>
+
+<section id="assignment" aria-labelledby="assignmentTitle"><h2 id="assignmentTitle">파일 과제 · 공장 개선 사례 분석</h2>
+<p><a href="#worksheet">롤러 받침대 공장의 기록 다시 보기</a></p>
+<form id="answer"><div class="identity"><label>반<input name="cls" required maxlength="40"></label><label>번호<input name="num" required maxlength="20"></label><label>이름<input name="student" required maxlength="40"></label></div>
+<label>표준화 전후 비교표<textarea name="standard" maxlength="700" required placeholder="가 기록에서 같은 기준을 쓰면 줄어드는 확인 작업과 그래도 남는 작업을 적으세요."></textarea></label>
+<label>분류 공정 업무표<textarea name="sorting" maxlength="700" required placeholder="나 기록의 검사를 센서가 맡을 때 감지·비교 및 판단·작동이 각각 무엇인지, 자동화 뒤에도 사람이 판단할 때 하나를 적으세요."></textarea></label>
+<label>융복합 공정 흐름도<textarea name="flow" maxlength="700" required placeholder="다 기록의 측정값이 기록과 결정으로 이어지는 흐름을 화살표로 쓰고, 언제 무엇을 결정할 수 있었는지 적으세요."></textarea></label>
+<label>개선 후보 비교<textarea name="choose" maxlength="700" required placeholder="가~라 중 문제 하나를 고르고 표준화·자동화·융복합 가운데 맞는 안과 근거를 적으세요."></textarea></label>
+<label>공장 개선 사례 분석<textarea name="analysis" maxlength="800" required placeholder="고른 안이 바꾸는 작업을 누가·무엇을·얼마나로 전후 비교하고, 그래도 사람이 맡을 일을 적으세요."></textarea></label>
+<button type="submit" class="primary">답안 파일 내려받기</button><p role="status" id="status"></p>
+<small>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</small></form>
+<p><a href="value-chain.html">1~4차시 · 제조업 가치사슬도</a> · <a href="./">공업 일반 홈</a></p></section>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.append(e);return e;}
+function press(sel,on){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b===on)));}
+/* 1 · 표준화 전후 */
+const STD={before:{bolts:[['M6 육각 구멍',4],['M6 육각 머리',10],['1/4 인치',5]],text:'볼트 3종이 한 상자에 섞여 옵니다. 작업자는 볼트마다 ① 나사 종류 확인 ② 머리에 맞는 공구로 바꾸기 ③ 맞지 않으면 골라내 반품하기를 합니다. 공구가 세 개라 작업대도 복잡합니다.'},
+ after:{bolts:[['M6 육각 구멍',4]],text:'사내 표준으로 「KS 미터 보통 나사 M6 육각 구멍붙이 볼트」 한 가지만 쓰기로 정하고 세 공급처에 같은 규격으로 주문합니다. 나사 종류 확인·공구 바꾸기·반품 고르기가 사라지고 렌치 하나로 조입니다. 조임이 충분한지, 수량이 맞는지는 여전히 확인합니다.'}};
+function drawStd(k){
+  const svg=document.querySelector('#stdSvg');svg.replaceChildren();
+  el('rect',{x:16,y:22,width:170,height:84,rx:6,fill:'#f4f7f6',stroke:'#203b3c'},svg);el('text',{x:22,y:16,class:'s'},svg,'볼트 상자');
+  const kinds=STD[k].bolts;let n=0;
+  for(let r=0;r<3;r++)for(let c=0;c<6;c++){const [name,mark]=kinds[n++%kinds.length];const x=34+c*26,y=42+r*24;
+    if(mark===10)el('polygon',{points:`${x-8},${y} ${x-4},${y-7} ${x+4},${y-7} ${x+8},${y} ${x+4},${y+7} ${x-4},${y+7}`,fill:'#c9d6d5',stroke:'#203b3c'},svg);
+    else{el('circle',{cx:x,cy:y,r:8,fill:mark===5?'#e8c9a8':'#c9d6d5',stroke:'#203b3c'},svg);if(mark===4)el('polygon',{points:`${x-3},${y} ${x-1.5},${y-2.6} ${x+1.5},${y-2.6} ${x+3},${y} ${x+1.5},${y+2.6} ${x-1.5},${y+2.6}`,fill:'#203b3c'},svg);}}
+  el('text',{x:200,y:16,class:'s'},svg,'작업대의 공구');
+  const tools=k==='before'?['육각 렌치 5','스패너 10','인치 렌치']:['육각 렌치 5'];
+  tools.forEach((t,i)=>{el('rect',{x:200,y:26+i*28,width:140,height:22,rx:4,fill:'#fff',stroke:'#14655f'},svg);el('text',{x:208,y:41+i*28,class:'s'},svg,t);});
+  document.querySelector('#stdOut').textContent=STD[k].text;press('[data-std]',document.querySelector(`[data-std="${k}"]`));
+}
+document.querySelectorAll('[data-std]').forEach(b=>b.onclick=()=>drawStd(b.dataset.std));drawStd('before');
+/* 2 · 감지 → 비교 및 판단 → 작동 */
+const STEP={sense:['sensor','감지 — 컨베이어 옆 거리 센서 두 개가 상판 양 끝을 읽어 길이를 잽니다(사람의 눈과 줄자 역할).'],
+ judge:['plc','비교 및 판단 — 제어기가 잰 값을 기준 1200 ± 1 mm와 비교해 양품인지 불량인지 정합니다(사람의 머리 역할).'],
+ act:['cyl','작동 — 불량이면 제어기 신호로 공압 실린더가 상판을 옆 레일로 밀어냅니다(사람의 손 역할). 사람이 하루 20개 재던 검사를 지나가는 상판 전부에 할 수 있습니다.']};
+function drawAuto(k){
+  const svg=document.querySelector('#autoSvg');svg.replaceChildren();const on=STEP[k][0];
+  const hl=id=>id===on?{fill:'#d9efe9',stroke:'#14655f','stroke-width':2.5}:{fill:'#fff',stroke:'#203b3c','stroke-width':1.2};
+  el('rect',{x:10,y:96,width:340,height:12,fill:'#c9d6d5',stroke:'#203b3c'},svg);el('text',{x:12,y:126,class:'s'},svg,'컨베이어 →');
+  el('rect',{x:60,y:84,width:120,height:12,fill:'#e8c9a8',stroke:'#8a5a2b'},svg);el('text',{x:86,y:80,class:'s'},svg,'상판 1200 mm');
+  el('rect',{x:46,y:58,width:16,height:16,...hl('sensor')},svg);el('rect',{x:178,y:58,width:16,height:16,...hl('sensor')},svg);
+  el('path',{d:'M54 74V84M186 74V84',stroke:'#b5541c','stroke-dasharray':'3 2'},svg);el('text',{x:40,y:50,class:'s'},svg,'센서');el('text',{x:170,y:50,class:'s'},svg,'센서');
+  el('rect',{x:230,y:14,width:72,height:34,rx:4,...hl('plc')},svg);el('text',{x:244,y:36,class:'s'},svg,'제어기');
+  el('path',{d:'M62 62H120V30H230M194 62H210V40H230',stroke:'#14655f',fill:'none'},svg);
+  el('rect',{x:268,y:118,width:60,height:22,...hl('cyl')},svg);el('text',{x:278,y:133,class:'s'},svg,'실린더');
+  el('path',{d:'M298 48V118',stroke:'#14655f',fill:'none'},svg);el('path',{d:'M268 129H246',stroke:'#203b3c','stroke-width':3,'marker-end':''},svg);
+  el('text',{x:226,y:90,class:'s'},svg,'불량 레일 ↑');
+  document.querySelector('#autoOut').textContent=STEP[k][1];press('[data-step]',document.querySelector(`[data-step="${k}"]`));
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>drawAuto(b.dataset.step));drawAuto('sense');
+/* 3 · 누가 판단하나 */
+document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{b.nextElementSibling.textContent=b.dataset.who;});
+/* 4 · 융복합 흐름 */
+const NODES=[['측정 장치',10,20,'길이 센서가 상판마다 값을 잽니다(기존 검사 장치).'],['IoT 네트워크',130,20,'값이 잰 시각·라인 번호와 함께 곧바로 전송됩니다. 종이에 옮겨 적는 일이 사라집니다.'],['MES 기록',250,20,'통합 생산 관리 시스템이 값을 쌓아 시간별 평균과 그래프를 만듭니다.'],
+ ['추세 경고',250,96,'평균이 정해 둔 경고선을 넘으면 반장 화면에 알림이 뜹니다. 아직 불량이 되기 전입니다.'],['사람의 결정',130,96,'반장이 알림을 보고 절단 날 점검·라인 정지·기준 변경 가운데 무엇을 할지 정합니다.'],['설비 조정',10,96,'정비 담당자가 절단 날을 바꾸고, 바꾼 뒤의 값이 다시 기록되어 효과를 확인합니다.']];
+(function(){const svg=document.querySelector('#flowSvg');
+  el('defs',{},svg).innerHTML='<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#14655f"/></marker>';
+  [['M110 37H130'],['M230 37H250'],['M300 54V96'],['M250 113H230'],['M130 113H110']].forEach(([d])=>el('path',{d,stroke:'#14655f','stroke-width':1.6,'marker-end':'url(#ar)'},svg));
+  NODES.forEach(([name,x,y,text],i)=>{const g=el('g',{tabindex:0,role:'button','aria-label':name,style:'cursor:pointer','data-node':i},svg);
+    el('rect',{x,y,width:100,height:34,rx:5,fill:'#fff',stroke:'#203b3c','stroke-width':1.3},g);el('text',{x:x+50,y:y+21,class:'s','text-anchor':'middle'},g,name);
+    const pick=()=>{svg.querySelectorAll('[data-node] rect').forEach(r=>{r.setAttribute('fill','#fff');r.setAttribute('stroke-width',1.3)});g.querySelector('rect').setAttribute('fill','#d9efe9');g.querySelector('rect').setAttribute('stroke-width',2.5);document.querySelector('#flowOut').textContent=name+' — '+text;};
+    g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+  el('text',{x:180,y:146,class:'s','text-anchor':'middle'},svg,'검사 장치(공업 기술) + IoT·MES(정보 기술)');})();
+/* 5 · 기록의 속도 */
+const HOURS=['09시','10시','11시','12시','13시','14시','15시'],AVG=[1200.1,1200.2,1200.3,1200.5,1200.8,1201.0,1201.2];
+const REC={paper:'종이 점검표는 다음 날 08시에 컴퓨터로 옮겨져서야 13시의 1200.8 mm가 눈에 띕니다. 그동안 14시·15시에는 기준(1201 mm)을 넘는 상판까지 만들어졌고, 다음 날 아침에 점검을 결정합니다.',
+ live:'실시간 기록이면 13시 평균 1200.8 mm가 경고선(1200.7 mm)을 넘는 순간 알림이 뜹니다. 반장은 13시에 절단 날 점검을 결정하고, 기준을 넘는 상판이 만들어지기 전에 막을 수 있습니다.'};
+function drawTrend(k){
+  const svg=document.querySelector('#trendSvg');svg.replaceChildren();const X=i=>48+i*46,Y=v=>130-(v-1199.8)*70;
+  el('path',{d:'M44 130H352M44 10V130',stroke:'#203b3c'},svg);
+  [[1201,'기준 끝 1201','#b5541c'],[1200.7,'경고선 1200.7','#d57715']].forEach(([v,t,c])=>{el('path',{d:`M44 ${Y(v)}H352`,stroke:c,'stroke-dasharray':'5 3'},svg);el('text',{x:46,y:Y(v)-3,class:'s',fill:c},svg,t);});
+  el('polyline',{points:AVG.map((v,i)=>X(i)+','+Y(v)).join(' '),fill:'none',stroke:'#14655f','stroke-width':2},svg);
+  AVG.forEach((v,i)=>{el('circle',{cx:X(i),cy:Y(v),r:3.5,fill:'#14655f'},svg);el('text',{x:X(i),y:146,class:'s','text-anchor':'middle'},svg,HOURS[i]);});
+  const at=k==='live'?X(4):352;el('path',{d:`M${at} 14V130`,stroke:'#203b3c','stroke-width':2},svg);
+  el('text',{x:k==='live'?at+4:at-4,y:24,class:'s','text-anchor':k==='live'?'start':'end'},svg,k==='live'?'13시에 결정':'다음 날 08시에 결정 →');
+  document.querySelector('#trendOut').textContent=REC[k];press('[data-rec]',document.querySelector(`[data-rec="${k}"]`));
+}
+document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>drawTrend(b.dataset.rec));drawTrend('paper');
+/* 슬라이드 넘김 · 인쇄 · 과제 */
+const slides=Array.from(document.querySelectorAll('#slides article'));
+const prev=document.querySelector('#prev'),next=document.querySelector('#next');let current=0;
+function showSlide(i){current=i;slides.forEach((s,j)=>s.hidden=j!==i);document.querySelector('#position').textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1;}
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
+document.querySelector('#print').onclick=()=>window.print();
+const form=document.querySelector('#answer'),statusLine=document.querySelector('#status');
+form.addEventListener('input',e=>{e.target.setCustomValidity('');statusLine.textContent='';});
+let previous='',id='';
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  for(const field of form.querySelectorAll('[required]')){if(!field.value.trim()){field.setCustomValidity('내용을 입력하세요.');field.reportValidity();return;}}
+  const read=k=>form.elements.namedItem(k).value.trim();
+  const answers=Array.from(form.querySelectorAll('textarea'),f=>f.labels[0].firstChild.textContent.trim()+' · '+f.value.trim());
+  const content={type:'practice-answer-v1',tool:'techcompare',cls:read('cls'),num:read('num'),name:read('student'),task:'공업 일반 5~8차시 · 공장 개선 사례 분석',answers};
+  const signature=JSON.stringify(content);if(signature!==previous){id=crypto.randomUUID();previous=signature;}
+  const url=URL.createObjectURL(new Blob([JSON.stringify({...content,id},null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=[content.cls,content.num,content.name,'공장 개선 사례 분석'].join('_').replace(/[<>:"/\\|?*]/g,'_')+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  statusLine.textContent='답안 파일을 만들었습니다. 내려받은 파일을 선생님께 전달하세요.';
+});
+</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
