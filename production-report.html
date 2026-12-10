@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>생산과 품질관리 판단하기 · 공업 일반</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model caption{text-align:left;font-weight:700;padding:.2rem 0}.model svg{display:block;margin:auto;width:100%;max-width:640px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@media screen{.drawing{overflow-x:auto}.drawing svg{min-width:560px}}@media screen and (min-width:640px){.model p.screen{display:none}}.barpick[aria-pressed=true]{background:var(--blue);color:white}
+@page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.6pt;line-height:1.25;margin:1mm 0;padding:1.2mm 2.5mm}.model svg{width:150mm}.model svg.tool{width:132mm}.model table{font-size:8.3pt}.model td,.model th{padding:.3mm 1.2mm}.tables{grid-template-columns:1fr 1fr;gap:2.5mm}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.write{height:9mm}.model{font-size:10pt}.model table{font-size:9.8pt}}</style></head>
+<body><main><header><a href="index.html">공업 일반 홈</a><p>공업 일반 · 집중 수업 9~12차시 · 학기 편성 8~11주</p><h1>생산과 품질관리 판단하기</h1><p>공장의 하루 기록인 생산일보에서 계획·완료·불량을 찾아 같은 단위로 옮기고, 두 날의 품질을 공정하게 비교하세요. 불량 유형이 어느 공정에서 나왔는지 묶어 보고, 수치를 근거로 개선 대책과 다음에 남길 기록을 정합니다.</p><p class="screen">「공업 일반」 Ⅲ단원 「생산과 품질 관리」의 4M(사람·설비·재료·작업 방법)과 함께 쓰세요. 생산일보는 수업용 가상 자료입니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#compare">같은 자료, 다른 잣대</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>8주 · 1차시</small><h3>생산일보에서 세 수량 찾기</h3><p><b>계획</b>은 그날 만들기로 한 수량, <b>완료</b>는 실제로 만든 수량, <b>불량</b>은 완료한 것 가운데 기준에 맞지 않는 수량입니다. 완료에서 불량을 빼면 <b>양품</b>입니다. 단위가 낱개인지 상자인지 먼저 확인하고 한 단위로 옮깁니다.</p><p>시범: 의자 다리 공장에서 4개가 1묶음입니다. 「완료 50묶음, 불량 6개」는 완료 200개, 불량 6개, 양품 194개로 옮깁니다.</p><p><b>묶음과 낱개를 그대로 빼면 어떤 잘못이 생길까요?</b></p></article>
+<article class="slide" hidden><small>8주 · 2차시</small><h3>수량과 비율을 다른 칸에 적는다</h3><p>비율은 무엇으로 나누었는지가 중요합니다. <b>계획 달성률 = 완료 ÷ 계획 × 100</b>, <b>불량률 = 불량 ÷ 완료 × 100</b>입니다. 수량에는 「개」, 비율에는 「%」를 붙이고 계산식을 함께 남깁니다.</p><p>시범: 계획 250개, 완료 200개, 불량 6개이면 달성률은 200 ÷ 250 × 100 = 80 %, 불량률은 6 ÷ 200 × 100 = 3 %입니다.</p><p><b>불량을 계획 수량으로 나누면 왜 품질을 바르게 말하기 어려울까요?</b></p></article>
+<article class="slide" hidden><small>9주 · 1차시</small><h3>불량 수와 불량률이 다른 말을 할 때</h3><p>만든 수량이 다른 두 날은 불량 수만으로 비교하면 결론이 뒤집힐 수 있습니다. 불량 수는 <b>버리거나 고칠 물건의 양</b>을, 불량률은 <b>같은 수량을 만들 때 얼마나 자주 나오는지</b>를 알려 줍니다. 두 결론을 나란히 쓰고 무엇을 판단하려는지 밝힙니다.</p><p>시범: 가 라인 10개/100개와 나 라인 12개/400개에서 불량 수는 나 라인이, 불량률은 가 라인이 더 큽니다. 다시 작업할 양은 나 라인이 많고, 공정을 먼저 살필 곳은 가 라인입니다.</p><p><b>두 날의 완료 수량이 같다면 불량 수만 비교해도 될까요?</b></p></article>
+<article class="slide" hidden><small>10주 · 1차시</small><h3>불량 유형을 공정에 이어 본다</h3><p>불량의 모양을 보고 그 모양이 만들어지는 공정에 묶습니다. 그다음 <b>수량이 많은 유형</b>과 <b>전날보다 갑자기 늘어난 유형</b>을 찾습니다. 원인은 아직 모르므로 4M(사람·설비·재료·작업 방법)으로 조사 질문을 만듭니다.</p><p>시범: 의자 다리의 「구멍 위치가 어긋남」은 구멍 뚫기 공정에 묶습니다. 질문은 「설비: 고정 장치가 풀렸는가? 재료: 나무 폭이 달라졌는가?」처럼 확인할 수 있게 씁니다.</p><p><b>가장 많은 유형과 갑자기 늘어난 유형이 다르면 무엇부터 조사할까요?</b></p></article>
+<article class="slide" hidden><small>11주 · 1차시</small><h3>대책과 확인할 기록을 한 쌍으로</h3><p>대책은 <b>어느 공정에서, 누가, 언제, 무엇을</b> 바꿀지로 씁니다. 그리고 효과를 알 수 있도록 다음 생산일보에 남길 항목과 비교할 수치를 정합니다. 아직 확인하지 않은 원인은 「~일 수 있다」로 적습니다.</p><p>시범: 「구멍을 조심해서 뚫는다」 대신 「작업 시작 전 고정 장치를 점검하고 처음 3개의 구멍 위치를 잰다. 다음 일보에 점검 시각과 시간대별 불량 수를 적고, 불량률 3 %와 비교한다」로 씁니다.</p><p><b>대책 뒤에 불량 수만 줄었다면 효과가 있었다고 말할 수 있을까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="compare"><h2>같은 자료, 다른 잣대</h2><p>의자 다리를 만드는 두 라인의 하루 기록입니다. 가 라인은 100개를 완료해 불량 10개, 나 라인은 400개를 완료해 불량 12개가 나왔습니다. 단추를 눌러 비교하세요.</p><div class="controls"><button type="button" class="barpick" data-mode="0" aria-pressed="true">불량 수로 보기</button><button type="button" class="barpick" data-mode="1" aria-pressed="false">불량률로 보기</button></div><svg id="barsvg" viewBox="0 0 420 130" role="img" aria-label="가 라인와 나 라인 비교 막대" style="width:100%;max-width:560px"></svg><p id="barnote" role="status"></p></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지와 다른 예로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="완료 30 × 12 = 360개로 바꾼 뒤 9개를 뺍니다. 상자에서 낱개를 바로 빼면 안 됩니다."><small>8주 · 단위 맞추기</small><p><b>1상자는 12개이다. 완료 30상자, 불량 9개일 때 양품은?</b></p><button type="button">21개</button><button type="button">351개</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="불량은 완료한 물건 가운데 나온 것이므로 완료 수량으로 나눕니다."><small>8주 · 비율</small><p><b>계획 400개, 완료 300개, 불량 12개이다. 불량률은?</b></p><button type="button">12 ÷ 300 = 4 %</button><button type="button">12 ÷ 400 = 3 %</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="A조는 4 %, B조는 2 %입니다. 불량 수는 B조가 많지만 불량률은 A조가 높습니다."><small>9주 · 비교</small><p><b>A조 200개 중 불량 8개, B조 500개 중 불량 10개이다. 불량률이 더 높은 조는?</b></p><button type="button">A조</button><button type="button">B조</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="나사를 조이는 공정에서 만들어지는 모양입니다. 설비의 조임 힘, 작업 방법, 나사 재료를 질문으로 바꿉니다."><small>10주 · 공정 찾기</small><p><b>나사가 끝까지 조여지지 않은 불량이 늘었다. 먼저 조사할 공정은?</b></p><button type="button">조립 공정</button><button type="button">포장 공정</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="바꾸기 전과 뒤를 같은 식으로 계산할 수 있어야 효과를 비교합니다."><small>11주 · 효과 확인</small><p><b>대책의 효과를 확인하기에 알맞은 기록은?</b></p><button type="button">작업자가 열심히 했다는 느낌</button><button type="button">바꾼 시각과 그 전후의 완료·불량 수</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>생산일보 판독 학습지</h2><p class="paper">공업 일반 9~12차시 · 8~11주　반 ______　번호 ______　이름 ____________</p><div class="model"><p><b>선반 받침 공장의 생산일보</b>　공정 순서: 절단 → 절곡(판을 꺾음) → 용접 → 도장 · 1상자 = 20개 · 불량 수에는 낱개만 적음</p>
+<div class="tables"><table><caption>가 · 하루 생산 기록</caption><thead><tr><th></th><th>월요일</th><th>화요일</th></tr></thead><tbody><tr><td>계획</td><td>500개</td><td>20상자</td></tr><tr><td>완료(불량 포함)</td><td>480개</td><td>16상자</td></tr><tr><td>불량</td><td>24개</td><td>20개</td></tr></tbody></table>
+<table><caption>나 · 불량 유형별 수량(개)</caption><thead><tr><th>유형</th><th>월</th><th>화</th></tr></thead><tbody><tr><td>길이가 기준을 벗어남</td><td>5</td><td>3</td></tr><tr><td>꺾은 각도가 기준을 벗어남</td><td>4</td><td>11</td></tr><tr><td>쇳물 알갱이가 붙음</td><td>9</td><td>3</td></tr><tr><td>색이 고르지 않음</td><td>6</td><td>3</td></tr></tbody></table></div>
+<p><b>다 · 화요일 특이 사항</b>　10:00 절곡기 금형 교체. 14:00~15:30 부품이 오지 않아 전체 라인 정지. 불량이 나온 시각은 기록하지 않음.</p></div>
+<div class="task-row"><b>8주 · 생산일보 판독표</b><p>두 날의 계획·완료·불량·양품을 모두 낱개로 옮기고, 계획 달성률과 불량률을 식과 함께 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>9주 · 작업일별 품질 비교표</b><p>불량 수로 비교한 결론과 불량률로 비교한 결론을 각각 쓰고, 둘이 다른 까닭을 설명하세요.</p><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>10주 · 불량 유형과 조사 질문</b><p>나 표의 유형을 절단·절곡·용접·도장 공정에 묶고, 먼저 조사할 공정과 그 까닭, 4M 질문 두 개를 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>11주 · 생산일보 해석과 대책</b><p>화요일의 문제 하나를 수치로 짚고 누가·언제·무엇을 바꿀지 대책을 쓴 뒤, 효과를 확인할 다음 기록 항목과 비교 기준을 정하세요.</p><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 생산일보 해석과 대책</h2><a href="#worksheet">학습지의 자료 다시 보기</a><form id="answer" data-tool="prodreport" data-task="공업 일반 9~12차시 · 생산과 품질관리 판단하기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>8주 · 생산일보 판독표<textarea name="part1" placeholder="날짜마다 수량 네 가지(개)와 비율 두 가지(%)를 식과 함께 쓰세요." maxlength="700" required></textarea></label>
+<label>9주 · 작업일별 품질 비교표<textarea name="part2" placeholder="두 결론과, 결론이 달라진 까닭을 수치로 쓰세요." maxlength="700" required></textarea></label>
+<label>10주 · 불량 유형과 조사 질문<textarea name="part3" placeholder="유형 → 공정, 먼저 조사할 공정과 수치 근거, 조사 질문 두 개를 쓰세요." maxlength="800" required></textarea></label>
+<label>11주 · 생산일보 해석과 대책<textarea name="part4" placeholder="문제(수치) → 대책(누가·언제·무엇을) → 다음 기록 → 비교 기준 순서로 쓰세요." maxlength="900" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 공업 일반 홈</a> <a href="tech-compare.html">← 5~8차시 · 기술 비교하기</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+const BARS = {"labels": ["가 라인", "나 라인"], "modes": [["불량 수로 보기", "개", [10, 12], "불량 수만 보면 나 라인이 2개 더 많습니다. 그런데 두 라인이 만든 수량이 다릅니다."], ["불량률로 보기", "%", [10, 3], "완료 수량으로 나누면 가 라인 10 %, 나 라인 3 %입니다. 100개를 만들 때 나오는 불량은 가 라인이 더 많습니다."]]};
+const barPicks = document.querySelectorAll('.barpick');
+function drawBars(i) {
+  const [name, unit, values, note] = BARS.modes[i];
+  const max = Math.max(...values);
+  document.querySelector('#barsvg').innerHTML = values.map((v, k) => {
+    const y = 14 + k * 58, w = v / max * 250;
+    return '<text x="0" y="' + (y + 24) + '" font-size="13" fill="#153546">' + BARS.labels[k] + '</text><rect x="80" y="' + y + '" width="' + w + '" height="36" fill="' + (k ? '#c2703d' : '#3f7f93') + '"/><text x="' + (88 + w) + '" y="' + (y + 24) + '" font-size="14" font-weight="700" fill="#153546">' + v + ' ' + unit + '</text>';
+  }).join('');
+  document.querySelector('#barnote').textContent = note;
+  barPicks.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+}
+barPicks.forEach((b, i) => b.addEventListener('click', () => drawBars(i)));
+drawBars(0);
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
