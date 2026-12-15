@@ -54,7 +54,7 @@ input,textarea{display:block;font:inherit;color:inherit;width:100%;margin:.15rem
 <p class="note">정해진 시간마다 실린더를 미는 것처럼 결과와 관계없이 순서대로 움직이는 방식은 <b>오픈 루프 제어</b>입니다.</p>
 <p class="prompt">사람이 줄자로 재던 때와 비교하면 몇 개를 검사할 수 있게 될까요?</p></article>
 
-<article class="slide" hidden><small class="week">5주 · 자동화 뒤의 사람</small><h3>센서가 맡은 뒤에도 사람이 판단할 때</h3>
+<article class="slide" hidden><small class="week">5주 · 자동화 뒤의 사람</small><h3>센서가 맡은 뒤에도 사람이 판단할 때</h3><!--그림--><figure class="igsl"><svg viewBox="0 0 520 160" role="img" aria-label="센서가 상판 길이를 재고 제어기가 정해 준 기준과 비교해 통과 또는 걸러냄으로 나눈다. 아래에 사람이 서 있고 어느 때 사람이 필요한지 물음표가 있다." font-family="'Malgun Gothic','맑은 고딕',sans-serif" style="display:block;width:100%;max-width:640px;height:auto;background:#fff"><defs><marker id="tc5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#17394a"/></marker></defs><rect x="10" y="60" width="88" height="10" rx="1" fill="#ead9c3" stroke="#17394a" stroke-width="1.6"/><text x="54" y="92" font-size="12" text-anchor="middle" fill="#17394a">지나가는 상판</text><path d="M30 22h50v20h-50zM45 42l-6 16M65 42l6 16" fill="#e3eef1" stroke="#17394a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="112" y="36" font-size="13" text-anchor="start" fill="#17394a">센서 · 길이 재기</text><path d="M104 65L168 65" fill="none" stroke="#17394a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tc5-a)"/><rect x="174" y="42" width="140" height="46" rx="5" fill="#e3eef1" stroke="#17394a" stroke-width="1.6"/><text x="244.0" y="61.18000000000001" font-size="13" text-anchor="middle" fill="#17394a" font-weight="700">제어기</text><text x="244.0" y="78.18" font-size="13" text-anchor="middle" fill="#17394a" font-weight="700">정해 준 기준과 비교</text><path d="M320 56L396 34" fill="none" stroke="#17394a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tc5-a)"/><path d="M320 74L396 96" fill="none" stroke="#17394a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tc5-a)"/><rect x="402" y="18" width="100" height="32" rx="5" fill="#e3eef1" stroke="#17394a" stroke-width="1.6"/><text x="452.0" y="39.04" font-size="14" text-anchor="middle" fill="#17394a" font-weight="700">통과</text><rect x="402" y="82" width="100" height="32" rx="5" fill="#e3eef1" stroke="#17394a" stroke-width="1.6"/><text x="452.0" y="103.04" font-size="14" text-anchor="middle" fill="#17394a" font-weight="700">걸러 냄</text><circle cx="226" cy="118" r="9" fill="white" stroke="#17394a" stroke-width="1.6"/><path d="M226 127v20M214 134h24" fill="none" stroke="#17394a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="246" y="138" font-size="14" text-anchor="start" fill="#b5541c" font-weight="700">사람은 언제 나서야 할까?</text></svg></figure><!--/그림-->
 <p>센서와 제어기는 <b>정해 준 기준</b>으로만 비교합니다. 기준을 새로 정하거나, 기준이 맞는지 의심되거나, 결과를 보고 공정을 멈출지 정하는 일은 사람이 맡습니다. 상황마다 단추를 눌러 누가 처리하는지 확인하세요.</p>
 <ul class="who">
 <li><span>① 1200.4 mm 상판이 지나감</span><button type="button" data-who="센서와 제어기 — 기준 안이라 양품 레일로 보낸다.">누가?</button><b aria-live="polite"></b></li>
@@ -154,7 +154,7 @@ function drawAuto(k){
 }
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>drawAuto(b.dataset.step));drawAuto('sense');
 /* 3 · 누가 판단하나 */
-document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{b.nextElementSibling.textContent=b.dataset.who;});
+document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{b.nextElementSibling.textContent=b.dataset.who;b.dataset.explained='yes';});
 /* 4 · 융복합 흐름 */
 const NODES=[['측정 장치',10,20,'길이 센서가 상판마다 값을 잽니다(기존 검사 장치).'],['IoT 네트워크',130,20,'값이 잰 시각·라인 번호와 함께 곧바로 전송됩니다. 종이에 옮겨 적는 일이 사라집니다.'],['MES 기록',250,20,'통합 생산 관리 시스템이 값을 쌓아 시간별 평균과 그래프를 만듭니다.'],
  ['추세 경고',250,96,'평균이 정해 둔 경고선을 넘으면 반장 화면에 알림이 뜹니다. 아직 불량이 되기 전입니다.'],['사람의 결정',130,96,'반장이 알림을 보고 절단 날 점검·라인 정지·기준 변경 가운데 무엇을 할지 정합니다.'],['설비 조정',10,96,'정비 담당자가 절단 날을 바꾸고, 바꾼 뒤의 값이 다시 기록되어 효과를 확인합니다.']];
@@ -163,7 +163,7 @@ const NODES=[['측정 장치',10,20,'길이 센서가 상판마다 값을 잽니
   [['M110 37H130'],['M230 37H250'],['M300 54V96'],['M250 113H230'],['M130 113H110']].forEach(([d])=>el('path',{d,stroke:'#14655f','stroke-width':1.6,'marker-end':'url(#ar)'},svg));
   NODES.forEach(([name,x,y,text],i)=>{const g=el('g',{tabindex:0,role:'button','aria-label':name,style:'cursor:pointer','data-node':i},svg);
     el('rect',{x,y,width:100,height:34,rx:5,fill:'#fff',stroke:'#203b3c','stroke-width':1.3},g);el('text',{x:x+50,y:y+21,class:'s','text-anchor':'middle'},g,name);
-    const pick=()=>{svg.querySelectorAll('[data-node] rect').forEach(r=>{r.setAttribute('fill','#fff');r.setAttribute('stroke-width',1.3)});g.querySelector('rect').setAttribute('fill','#d9efe9');g.querySelector('rect').setAttribute('stroke-width',2.5);document.querySelector('#flowOut').textContent=name+' — '+text;};
+    const pick=()=>{svg.dataset.selected=String(i);svg.querySelectorAll('[data-node] rect').forEach(r=>{r.setAttribute('fill','#fff');r.setAttribute('stroke-width',1.3)});g.querySelector('rect').setAttribute('fill','#d9efe9');g.querySelector('rect').setAttribute('stroke-width',2.5);document.querySelector('#flowOut').textContent=name+' — '+text;};
     g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
   el('text',{x:180,y:146,class:'s','text-anchor':'middle'},svg,'검사 장치(공업 기술) + IoT·MES(정보 기술)');})();
 /* 5 · 기록의 속도 */
@@ -185,7 +185,11 @@ document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>drawTrend(b.dat
 const slides=Array.from(document.querySelectorAll('#slides article'));
 const prev=document.querySelector('#prev'),next=document.querySelector('#next');let current=0;
 function showSlide(i){current=i;slides.forEach((s,j)=>s.hidden=j!==i);document.querySelector('#position').textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1;}
-prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);const weekQuery=new URLSearchParams(location.search);
+const targetWeek=Number(weekQuery.get('w'));
+const firstOfWeek=slides.findIndex(s=>parseInt(s.querySelector('small')?.textContent,10)===targetWeek);
+showSlide(firstOfWeek<0 || weekQuery.has('source-slide') || weekQuery.has('module-stage') ? 0 : firstOfWeek);
+
 document.querySelector('#print').onclick=()=>window.print();
 const form=document.querySelector('#answer'),statusLine=document.querySelector('#status');
 form.addEventListener('input',e=>{e.target.setCustomValidity('');statusLine.textContent='';});
@@ -205,4 +209,53 @@ form.addEventListener('submit',e=>{
 </script>
 <script src="industry-weeks.js"></script><script src="industry-weeks-view.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
-<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<!-- 원래 설명 장 활동 연결 --><script>
+(() => {
+ const panes = document.querySelectorAll('#slides > article.slide');
+ panes.forEach((slide,i)=>{
+   const prompt = Array.from(slide.children).filter(el=>el.tagName==='P').at(-1);
+   if(!prompt)return;
+   const review=document.createElement('button');
+   review.type='button';
+   review.textContent='같이 복습하자';
+   prompt.id='lesson-prompt-'+(i+1);
+   review.setAttribute('aria-controls',prompt.id);
+   review.setAttribute('aria-expanded','false');
+   review.style.cssText='display:inline-block;padding:8px 13px;background:#145468;color:white;border:0;border-radius:7px;font:inherit;font-weight:bold;cursor:pointer';
+   prompt.before(review);
+   prompt.hidden=true;
+   review.addEventListener('click',()=>{
+     prompt.hidden=!prompt.hidden;
+     review.setAttribute('aria-expanded',String(!prompt.hidden));
+   });
+ });
+})();
+</script><script>
+/* 기술 시범에서 바꾼 보기만 주소로 전달한다. */
+(()=>{
+ const controls=[...document.querySelectorAll('#slides [data-std],#slides [data-step],#slides [data-who],#slides [data-node],#slides [data-rec]')];
+ const q=new URLSearchParams(location.search);
+ const chosen=(q.get('demo')||'').split(',').filter(x=>/^\d{1,2}$/.test(x));
+ for(const index of chosen){
+  const b=controls[+index];
+  if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+ }
+ function sync(){
+  const config=controls.map((b,i)=>{
+   const active=b.getAttribute('aria-pressed')==='true'||b.dataset.explained==='yes'||
+    (b.dataset.node!==undefined && b.closest('svg').dataset.selected===b.dataset.node);
+   return active?i:null;
+  }).filter(i=>i!==null).join(',');
+  for(const a of document.querySelectorAll('.slide-activity-nav > a[href],#slide-activity-record > nav > a[href]')){
+   const u=new URL(a.href);
+   if(config && u.searchParams.get('demo')!==config){u.searchParams.set('demo',config);a.href=u.href;}
+  }
+ }
+ const observer=new MutationObserver(sync);
+ observer.observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('click',sync,true);
+ document.addEventListener('keydown',()=>setTimeout(sync,0));
+ sync();
+})();
+</script><script id="original-slide-materials" type="application/json">[{"id":"industry-tech-compare-5433592a67","title":"같은 기준을 쓰면 줄어드는 확인 작업","prompt":"볼트를 한 가지로 정한 뒤에도 남는 확인 작업은 무엇일까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":4,"items":[{"label":"응용 · 교재 수업 슬라이드 30장 「A4 용지는 왜 세계 어디서나 같을까」","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/index.html?bp-slide=ind-book-30","local":"index.html?bp-slide=ind-book-30"},{"label":"응용 · 시범과 PC 짝 실습","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/class-w04.html#practice","local":"handout/class-w04.html#practice"},{"label":"응용 · 4주 기존 유인물","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/w04.html","local":"handout/w04.html"},{"label":"응용 · 단원 보충지 2","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/m2-plus.html","local":"handout/m2-plus.html"},{"label":"응용 · 파일 과제","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=4#assignment","local":"tech-compare.html?w=4#assignment"},{"label":"응용 · 인쇄 학습지","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=4#worksheet","local":"tech-compare.html?w=4#worksheet"}]},{"id":"industry-tech-compare-83dfca2d1c","title":"센서가 돕는 분류 — 감지, 비교 및 판단, 작동","prompt":"사람이 줄자로 재던 때와 비교하면 몇 개를 검사할 수 있게 될까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":5,"items":[{"label":"응용 · 교재 수업 슬라이드 37장 「자동 제어의 3요소」","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/index.html?bp-slide=ind-book-37","local":"index.html?bp-slide=ind-book-37"},{"label":"응용 · 시범과 PC 짝 실습","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/class-w05.html#practice","local":"handout/class-w05.html#practice"},{"label":"응용 · 5주 기존 유인물","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/w05.html","local":"handout/w05.html"},{"label":"응용 · 단원 보충지 2","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/m2-plus.html","local":"handout/m2-plus.html"},{"label":"응용 · 파일 과제","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=5#assignment","local":"tech-compare.html?w=5#assignment"},{"label":"응용 · 인쇄 학습지","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=5#worksheet","local":"tech-compare.html?w=5#worksheet"}]},{"id":"industry-tech-compare-11ed57c9be","title":"센서가 맡은 뒤에도 사람이 판단할 때","prompt":"③에서 센서가 불량을 다섯 번 걸러 냈다면 공정의 문제는 해결된 것일까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":5,"items":[{"label":"응용 · 교재 수업 슬라이드 37장 「자동 제어의 3요소」","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/index.html?bp-slide=ind-book-37","local":"index.html?bp-slide=ind-book-37"},{"label":"응용 · 시범과 PC 짝 실습","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/class-w05.html#practice","local":"handout/class-w05.html#practice"},{"label":"응용 · 5주 기존 유인물","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/w05.html","local":"handout/w05.html"},{"label":"응용 · 단원 보충지 2","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/m2-plus.html","local":"handout/m2-plus.html"},{"label":"응용 · 파일 과제","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=5#assignment","local":"tech-compare.html?w=5#assignment"},{"label":"응용 · 인쇄 학습지","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=5#worksheet","local":"tech-compare.html?w=5#worksheet"}]},{"id":"industry-tech-compare-6abdf21c75","title":"센서값이 기록을 거쳐 결정으로","prompt":"이 흐름에서 화살표 하나가 끊기면(예: 네트워크 고장) 어느 단계의 일이 다시 사람 손으로 돌아갈까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":6,"items":[{"label":"응용 · 교재 수업 슬라이드 45장 「스마트 공장」","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/index.html?bp-slide=ind-book-45","local":"index.html?bp-slide=ind-book-45"},{"label":"응용 · 시범과 PC 짝 실습","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/class-w06.html#practice","local":"handout/class-w06.html#practice"},{"label":"응용 · 6주 기존 유인물","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/w06.html","local":"handout/w06.html"},{"label":"응용 · 단원 보충지 2","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/m2-plus.html","local":"handout/m2-plus.html"},{"label":"응용 · 파일 과제","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=6#assignment","local":"tech-compare.html?w=6#assignment"},{"label":"응용 · 인쇄 학습지","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=6#worksheet","local":"tech-compare.html?w=6#worksheet"}]},{"id":"industry-tech-compare-2eae0094c1","title":"같은 측정값, 다른 결정 시각","prompt":"두 방식에서 절단 날을 점검하기까지 만들어진 상판 수는 얼마나 차이 날까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":6,"items":[{"label":"응용 · 교재 수업 슬라이드 45장 「스마트 공장」","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/index.html?bp-slide=ind-book-45","local":"index.html?bp-slide=ind-book-45"},{"label":"응용 · 시범과 PC 짝 실습","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/class-w06.html#practice","local":"handout/class-w06.html#practice"},{"label":"응용 · 6주 기존 유인물","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/w06.html","local":"handout/w06.html"},{"label":"응용 · 단원 보충지 2","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/m2-plus.html","local":"handout/m2-plus.html"},{"label":"응용 · 파일 과제","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=6#assignment","local":"tech-compare.html?w=6#assignment"},{"label":"응용 · 인쇄 학습지","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=6#worksheet","local":"tech-compare.html?w=6#worksheet"}]},{"id":"industry-tech-compare-02e740529c","title":"문제 하나에 맞는 기술 고르기","prompt":"원인이 「재는 사람마다 값이 다름」인데 센서를 들이면 어떤 점이 아쉬울까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":7,"items":[{"label":"응용 · 교재 수업 슬라이드 47장 「활동 — 융복합 기술 활용 사례 찾기」","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/index.html?bp-slide=ind-book-47","local":"index.html?bp-slide=ind-book-47"},{"label":"응용 · 시범과 PC 짝 실습","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/class-w07.html#practice","local":"handout/class-w07.html#practice"},{"label":"응용 · 7주 기존 유인물","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/w07.html","local":"handout/w07.html"},{"label":"응용 · 단원 보충지 2","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/handout/m2-plus.html","local":"handout/m2-plus.html"},{"label":"응용 · 파일 과제","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=7#assignment","local":"tech-compare.html?w=7#assignment"},{"label":"응용 · 인쇄 학습지","url":"https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html?w=7#worksheet","local":"tech-compare.html?w=7#worksheet"}]}]</script><script>(function(){var s=document.createElement("script");s.src=location.protocol==="file:"?"../links/slide-static.js":"https://hongyul67-cpu.github.io/links/slide-static.js";document.head.append(s);})();</script><!-- /원래 설명 장 활동 연결 --></body></html>
